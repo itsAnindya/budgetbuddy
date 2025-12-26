@@ -1,26 +1,32 @@
 package service;
 
-import model.Expense;
-
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
+import model.Expense;
 
 /**
  * In-memory repository for expense data.
  */
 public class ExpenseRepository {
     private final List<Expense> expenses;
+    private static ExpenseRepository uniqueInstance; //Singleton instance
 
     /**
      * Creates a new empty repository.
      */
-    public ExpenseRepository() {
+    private ExpenseRepository() {
         this.expenses = new ArrayList<>();
         System.out.println("Created new ExpenseRepository instance");
     }
 
+    public static ExpenseRepository getInstance() {
+        if (uniqueInstance == null) {
+            uniqueInstance = new ExpenseRepository();
+        }
+        return uniqueInstance;
+    }
     /**
      * Adds multiple expenses to the repository.
      *

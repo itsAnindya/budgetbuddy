@@ -7,7 +7,7 @@ import java.util.Scanner;
  * Reads user input and dispatches commands to the CommandHandler.
  */
 public class Cli {
-    private final CommandHandler commandHandler;
+    private final cli.CommandHandler commandHandler;
     private final Scanner scanner;
     private boolean running;
 
@@ -16,7 +16,7 @@ public class Cli {
      *
      * @param commandHandler the handler for processing commands
      */
-    public Cli(CommandHandler commandHandler) {
+    public Cli(cli.CommandHandler commandHandler) {
         this.commandHandler = commandHandler;
         this.scanner = new Scanner(System.in);
         this.running = false;

@@ -1,12 +1,11 @@
 import io.CsvLoader;
+import java.time.YearMonth;
+import java.util.List;
+import java.util.Map;
 import model.Expense;
 import service.ExpenseRepository;
 import service.Summarizer;
 import util.TextUtils;
-
-import java.time.YearMonth;
-import java.util.List;
-import java.util.Map;
 
 /**
  * Test harness to verify BudgetBuddy behavior programmatically.
@@ -28,7 +27,7 @@ public class TestHarness {
 
             // Test 2: Create repository and add expenses
             System.out.println("Test 2: Creating repository...");
-            ExpenseRepository repository = new ExpenseRepository();
+            ExpenseRepository repository = ExpenseRepository.getInstance(); //fixed for singleton design
             repository.addAll(expenses);
             System.out.println("✓ Repository contains " + repository.count() + " expenses");
             assert repository.count() == 70 : "Expected 70 expenses in repository";
