@@ -1,20 +1,31 @@
 package io;
 
-import model.Expense;
-import util.DateUtils;
-
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import model.Expense;
+import util.DateUtils;
 
 /**
  * Loads expense data from CSV files.
  * Supports both semicolon and comma separators.
  */
 public class CsvLoader {
+    private static CsvLoader uniqueInstance;
+
+    private CsvLoader() {
+        // private constructor to enforce singleton pattern
+    }
+
+    public static CsvLoader getInstance() {
+        if (uniqueInstance == null) {
+            uniqueInstance = new CsvLoader();
+        }
+        return uniqueInstance;
+    }
 
     /**
      * Loads expenses from a CSV file.

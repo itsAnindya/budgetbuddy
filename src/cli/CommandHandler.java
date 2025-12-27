@@ -35,7 +35,7 @@ public class CommandHandler {
      */
     public void handleLoad(String filePath) {
         try {
-            CsvLoader loader = new CsvLoader();
+            CsvLoader loader = CsvLoader.getInstance(); //fixed for singleton design
             List<Expense> expenses = loader.loadFromFile(filePath);
 
             mainRepository.clear();
@@ -80,10 +80,11 @@ public class CommandHandler {
         try {
             YearMonth yearMonth = DateUtils.parseYearMonth(monthStr);
 
-            ExpenseRepository localRepo = ExpenseRepository.getInstance();
-            localRepo.addAll(mainRepository.findAll());
+            // ExpenseRepository localRepo = ExpenseRepository.getInstance();
+            // localRepo.addAll(mainRepository.findAll());
+            //No need to create a new instance for singleton design
 
-            List<Expense> monthExpenses = localRepo.findByMonth(yearMonth);
+            List<Expense> monthExpenses = mainRepository.findByMonth(yearMonth); //fixed for singleton design
             Summarizer summarizer = new Summarizer(monthExpenses);
 
             System.out.println("\nMonth: " + monthStr);
@@ -160,10 +161,11 @@ public class CommandHandler {
         try {
             TxtReportWriter writer = new TxtReportWriter();
 
-            ExpenseRepository exportRepo = ExpenseRepository.getInstance(); //fixed for singleton design
-            exportRepo.addAll(mainRepository.findAll());
+            // ExpenseRepository exportRepo = ExpenseRepository.getInstance(); //fixed for singleton design
+            // exportRepo.addAll(mainRepository.findAll());
+            //No need to create a new instance for singleton design
 
-            writer.writeReport(outputPath, exportRepo);
+            writer.writeReport(outputPath, mainRepository); //Fixed for singleton design
         } catch (IOException e) {
             System.err.println("Error writing report: " + e.getMessage());
         }
@@ -178,10 +180,11 @@ public class CommandHandler {
         try {
             HtmlReportWriter writer = new HtmlReportWriter();
 
-            ExpenseRepository exportRepo = ExpenseRepository.getInstance(); //fixed for singleton design
-            exportRepo.addAll(mainRepository.findAll());
+            // ExpenseRepository exportRepo = ExpenseRepository.getInstance(); //fixed for singleton design
+            // exportRepo.addAll(mainRepository.findAll());
+            //No need to create a new instance for singleton design
 
-            writer.writeReport(outputPath, exportRepo);
+            writer.writeReport(outputPath, mainRepository); //Fixed for singleton design
         } catch (IOException e) {
             System.err.println("Error writing report: " + e.getMessage());
         }
