@@ -1,8 +1,9 @@
 package cli;
 
 import io.CsvLoader;
-import io.HtmlReportWriter;
-import io.TxtReportWriter;
+import io.ReportFormat;
+import io.ReportWriter;
+import io.ReportWriterFactory;
 import java.io.IOException;
 import java.time.YearMonth;
 import java.util.List;
@@ -158,17 +159,20 @@ public class CommandHandler {
      * @param outputPath the output file path
      */
     public void handleExportTxt(String outputPath) {
-        try {
-            TxtReportWriter writer = new TxtReportWriter();
+        handleExport(ReportFormat.TXT, outputPath);
+        // try {
+        //     // TxtReportWriter writer = new TxtReportWriter();
+        //     ReportWriterFactory factory = ReportWriterFactory.getInstance();
+        //     ReportWriter writer = factory.getReportWriter(ReportFormat.TXT);
 
-            // ExpenseRepository exportRepo = ExpenseRepository.getInstance(); //fixed for singleton design
-            // exportRepo.addAll(mainRepository.findAll());
-            //No need to create a new instance for singleton design
+        //     // ExpenseRepository exportRepo = ExpenseRepository.getInstance(); //fixed for singleton design
+        //     // exportRepo.addAll(mainRepository.findAll());
+        //     //No need to create a new instance for singleton design
 
-            writer.writeReport(outputPath, mainRepository); //Fixed for singleton design
-        } catch (IOException e) {
-            System.err.println("Error writing report: " + e.getMessage());
-        }
+        //     writer.writeReport(outputPath, mainRepository); //Fixed for singleton design
+        // } catch (IOException e) {
+        //     System.err.println("Error writing report: " + e.getMessage());
+        // }
     }
 
     /**
@@ -177,14 +181,27 @@ public class CommandHandler {
      * @param outputPath the output file path
      */
     public void handleExportHtml(String outputPath) {
+        handleExport(ReportFormat.HTML, outputPath);
+        // try {
+        //     ReportWriterFactory factory = ReportWriterFactory.getInstance();
+        //     ReportWriter writer = factory.getReportWriter(ReportFormat.HTML);
+        //     // HtmlReportWriter writer = new HtmlReportWriter();
+
+        //     // ExpenseRepository exportRepo = ExpenseRepository.getInstance(); //fixed for singleton design
+        //     // exportRepo.addAll(mainRepository.findAll());
+        //     //No need to create a new instance for singleton design
+
+        //     writer.writeReport(outputPath, mainRepository); //Fixed for singleton design
+        // } catch (IOException e) {
+        //     System.err.println("Error writing report: " + e.getMessage());
+        // }
+    }
+
+    public void handleExport(ReportFormat format, String outputPath) {
         try {
-            HtmlReportWriter writer = new HtmlReportWriter();
-
-            // ExpenseRepository exportRepo = ExpenseRepository.getInstance(); //fixed for singleton design
-            // exportRepo.addAll(mainRepository.findAll());
-            //No need to create a new instance for singleton design
-
-            writer.writeReport(outputPath, mainRepository); //Fixed for singleton design
+            ReportWriterFactory factory = ReportWriterFactory.getInstance();
+            ReportWriter writer = factory.getReportWriter(format);
+            writer.writeReport(outputPath, mainRepository);
         } catch (IOException e) {
             System.err.println("Error writing report: " + e.getMessage());
         }

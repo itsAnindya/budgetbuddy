@@ -1,10 +1,5 @@
 package io;
 
-import model.Expense;
-import service.ExpenseRepository;
-import service.Summarizer;
-import util.TextUtils;
-
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -13,11 +8,15 @@ import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
+import model.Expense;
+import service.ExpenseRepository;
+import service.Summarizer;
+import util.TextUtils;
 
 /**
  * Writes plain-text expense reports with ASCII formatting.
  */
-public class TxtReportWriter {
+public class TxtReportWriter implements ReportWriter {
     private final DateTimeFormatter dateFormatter;
     private final DateTimeFormatter monthFormatter;
 
