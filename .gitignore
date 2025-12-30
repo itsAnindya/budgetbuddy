@@ -19,3 +19,5 @@ Thumbs.db
 
 *.fdb_latexmk
 *.fls
+/.deleted
+/.reports

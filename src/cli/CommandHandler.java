@@ -160,19 +160,6 @@ public class CommandHandler {
      */
     public void handleExportTxt(String outputPath) {
         handleExport(ReportFormat.TXT, outputPath);
-        // try {
-        //     // TxtReportWriter writer = new TxtReportWriter();
-        //     ReportWriterFactory factory = ReportWriterFactory.getInstance();
-        //     ReportWriter writer = factory.getReportWriter(ReportFormat.TXT);
-
-        //     // ExpenseRepository exportRepo = ExpenseRepository.getInstance(); //fixed for singleton design
-        //     // exportRepo.addAll(mainRepository.findAll());
-        //     //No need to create a new instance for singleton design
-
-        //     writer.writeReport(outputPath, mainRepository); //Fixed for singleton design
-        // } catch (IOException e) {
-        //     System.err.println("Error writing report: " + e.getMessage());
-        // }
     }
 
     /**

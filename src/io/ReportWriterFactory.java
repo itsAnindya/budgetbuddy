@@ -1,12 +1,13 @@
 package io;
 
-public final class ReportWriterFactory {
+import io.formatters.HtmlFormatterFactory;
+import io.formatters.ReportFormatterFactory;
+import io.formatters.TxtFormatterFactory;
 
+public final class ReportWriterFactory {
     private static ReportWriterFactory uniqueInstance;
 
-    private ReportWriterFactory() {
-        // Prevent instantiation
-    }
+    private ReportWriterFactory() {}
 
     public static ReportWriterFactory getInstance() {
         if (uniqueInstance == null) {
@@ -16,15 +17,22 @@ public final class ReportWriterFactory {
     }
 
     public ReportWriter getReportWriter(ReportFormat format) {
+        ReportFormatterFactory formatterFactory;
+        String reportType;
+        
         switch (format) {
-            case TXT -> {
-                return new TxtReportWriter();
-            }
-            case HTML -> {
-                return new HtmlReportWriter();
-            }
-            default ->
+            case TXT:
+                formatterFactory = new TxtFormatterFactory();
+                reportType = "Text";
+                break;
+            case HTML:
+                formatterFactory = new HtmlFormatterFactory();
+                reportType = "HTML";
+                break;
+            default:
                 throw new IllegalArgumentException("Unsupported report format: " + format);
         }
+        
+        return new UnifiedReportWriter(formatterFactory, reportType);
     }
 }
